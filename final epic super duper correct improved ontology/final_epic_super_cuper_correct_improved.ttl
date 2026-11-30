@@ -12,7 +12,7 @@
 #
 @prefix dcterms: <http://purl.org/dc/terms/>.
 
-@prefix c: <https://home.bawue.de/~horsch/teaching/inf230/lab/inf230-oppgaave-C.html#>.
+@prefix c: <https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html>.
 
 # some basic metadata
 #
