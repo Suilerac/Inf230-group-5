@@ -12,7 +12,6 @@ create table PhysicalThing(
 create table Measurement(
     Measurement_ID smallint,
     Measured_Value float,
-    Bound_Value float,
     Maximum_Value float,
     Minimum_Value float,
     Uncertainty_Absolute float,
@@ -96,4 +95,13 @@ create table MeasurementOf(
     primary key(Measurement_ID, PhysicalThing_ID),
     foreign key(Measurement_ID) references Measurement,
     foreign key(PhysicalThing_ID) references PhysicalThing
+)
+
+insert into PhysicalThing values(
+    (1, "table"),
+    (2, "room")
+)
+
+insert into Measurement values(
+    (1, 1.600, )
 )

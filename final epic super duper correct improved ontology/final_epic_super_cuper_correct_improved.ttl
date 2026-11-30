@@ -130,10 +130,6 @@ c:MeasuredValue a owl:DatatypeProperty;
     rdfs:domain c:Measurement;
     rdfs:range xs:float.
 
-c:BoundValue a owl:DatatypeProperty;
-    rdfs:domain c:Measurement;
-    rdfs:range xs:float.
-
 c:MaximumValue a owl:DatatypeProperty;
     rdfs:domain c:Measurement;
     rdfs:range xs:float.
@@ -216,7 +212,7 @@ c:MeasurementOf a owl:ObjectProperty,
 # Table measurements
 <TableWidth> a c:Length;
    rdfs:label "Table width";
-   c:MeasurementOf c:table;
+   c:MeasurementOf <Table>;
    c:MeasuredValue "1.600"^^xs:float;
    c:UncertaintyAbsolute "0.001"^^xs:float;
    c:ErrorAbsolute "0.002"^^xs:float;
@@ -224,7 +220,7 @@ c:MeasurementOf a owl:ObjectProperty,
 
 <TableDepth> a c:Length;
    rdfs:label "Table depth";
-   c:MeasurementOf c:table;
+   c:MeasurementOf <Table>;
    c:MeasuredValue "0.800"^^xs:float;
    c:UncertaintyAbsolute "0.001"^^xs:float;
    c:ErrorAbsolute "0.001"^^xs:float;
@@ -232,7 +228,7 @@ c:MeasurementOf a owl:ObjectProperty,
 
 <TableHeight> a c:Length;
    rdfs:label "Table height";
-   c:MeasurementOf c:table;
+   c:MeasurementOf <Table>;
    c:MeasuredValue "0.750"^^xs:float;
    c:UncertaintyAbsolute "0.001"^^xs:float;
    c:ErrorAbsolute "0.0"^^xs:float;
@@ -240,7 +236,7 @@ c:MeasurementOf a owl:ObjectProperty,
 
 <TableMass> a c:Mass;
    rdfs:label "Table mass";
-   c:MeasurementOf c:table;
+   c:MeasurementOf <Table>;
    c:MeasuredValue "25.0"^^xs:float;
    c:UncertaintyAbsolute "0.1"^^xs:float;
    c:ErrorAbsolute "0.2"^^xs:float;
@@ -250,7 +246,7 @@ c:MeasurementOf a owl:ObjectProperty,
 # Room measurements
 <RoomWidth> a c:Length;
    rdfs:label "Room width";
-   c:MeasurementOf c:room;
+   c:MeasurementOf <Room>;
    c:MeasuredValue "4.00"^^xs:float;
    c:UncertaintyAbsolute "0.01"^^xs:float;
    c:ErrorAbsolute "0.02"^^xs:float;
@@ -258,7 +254,7 @@ c:MeasurementOf a owl:ObjectProperty,
 
 <RoomDepth> a c:Length;
    rdfs:label "Room depth";
-   c:MeasurementOf c:room;
+   c:MeasurementOf <Room>;
    c:MeasuredValue "3.00"^^xs:float;
    c:UncertaintyAbsolute "0.01"^^xs:float;
    c:ErrorAbsolute "0.01"^^xs:float;
@@ -266,7 +262,7 @@ c:MeasurementOf a owl:ObjectProperty,
 
 <RoomTemperature> a c:Temperature;
    rdfs:label "Room temperature";
-   c:MeasurementOf c:room;
+   c:MeasurementOf <Room>;
    c:MeasuredValue "295.15"^^xs:float;
    c:UncertaintyAbsolute "0.5"^^xs:float;
    c:ErrorAbsolute "0.3"^^xs:float;
