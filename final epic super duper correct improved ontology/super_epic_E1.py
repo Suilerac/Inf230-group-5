@@ -27,6 +27,7 @@ def get_rows(filepath: str) -> list:
             rows.append(row)
     return rows
 
+
 try:
     conn = mariadb.connect(
         user="inf230g15",
@@ -129,9 +130,9 @@ cur.execute("""
 
 print("------------------------------------------------ Getting rows ------------------------------------------------")
 PhysicalThing  = get_rows('final epic super duper correct improved ontology/PhysicalThing.csv' )
-measurements   = get_rows('final epic super duper correct improved ontology/Measurement.csv'  )
+Measurement    = get_rows('final epic super duper correct improved ontology/Measurement.csv'  )
 SIMeasurment   = get_rows('final epic super duper correct improved ontology/SIMeasurement.csv' )
-hasMeasurement = get_rows('final epic super duper correct improved ontology/HasMeasurement.csv')
+HasMeasurement = get_rows('final epic super duper correct improved ontology/HasMeasurement.csv')
 MeasurementOf  = get_rows('final epic super duper correct improved ontology/MeasurementOf.csv'  )
 
 print("--------------------------------------------- PhysicalThing ---------------------------------------------")
@@ -140,7 +141,7 @@ for row in PhysicalThing:
     print(f"Inserted {row} into PhysicalThing")
 
 print("--------------------------------------------- Measurements ---------------------------------------------")
-for row in measurements:
+for row in Measurement:
     cur.execute(f"insert into Measurement values {row};")
     print(f"Inserted {row} into measurements")
 
@@ -151,7 +152,7 @@ for row in SIMeasurment:
     print(f"Inserted {row} into hasMeasurement")
 
 print("--------------------------------------------- hasMeasurement ---------------------------------------------")
-for row in hasMeasurement:
+for row in HasMeasurement:
     cur.execute(f"insert into HasMeasurement values {row};")
     print(f"Inserted {row} into hasMeasurement")
 
@@ -160,7 +161,5 @@ for row in MeasurementOf:
     cur.execute(f"insert into MeasurementOf values {row};")
     print(f"Inserted {row} into MeasurementOf")
 
-
-print(SIMeasurment)
-conn.commit() # <---------------- This god damn line
+conn.commit()
 conn.close()
