@@ -2,11 +2,11 @@ drop database INF230G15;
 create database INF230G15;
 use INF230G15;
 
-drop table if exists PhysicalThing;
-drop table if exists Measurement;
-drop table if exists SIMeasurement;
 drop table if exists HasMeasurement;
 drop table if exists MeasurementOf;
+drop table if exists SIMeasurement;
+drop table if exists PhysicalThing;
+drop table if exists Measurement;
 
 create table PhysicalThing(
     PhysicalThing_ID smallint,
