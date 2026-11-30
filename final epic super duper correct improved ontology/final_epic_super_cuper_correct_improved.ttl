@@ -311,10 +311,14 @@ c:MeasurementOf a owl:ObjectProperty,
    rdfs:label "Chair mass";
    c:MeasurementOf <Chair>;
    c:MeasuredValue "5.00"^^xs:float;
-   c:UncertaintyAbsolute "0.4"^^xs:float;
-   c:UncertaintyPercent "8.0"^^xs:float;
-   c:ErrorAbsolute "0.2"^^xs:float;
-   c:ErrorPercent "4.0"^^xs:float;
+
    c:MinimumValue "4.6"^^xs:float;
    c:MaximumValue "5.4"^^xs:float;
+
+   c:UncertaintyAbsolute "0.4"^^xs:float;
+   c:UncertaintyPercent "8.0"^^xs:float;
+
+   c:ErrorAbsolute "0.2"^^xs:float;
+   c:ErrorPercent "4.0"^^xs:float;
+
    c:SIUnit "kg"^^xs:string.
