@@ -141,7 +141,7 @@ for row in PhysicalThing:
 
 print("--------------------------------------------- Measurements ---------------------------------------------")
 for row in measurements:
-    cur.execute(f"insert into measurements values {row};")
+    cur.execute(f"insert into Measurement values {row};")
     print(f"Inserted {row} into measurements")
 
 
@@ -152,7 +152,7 @@ for row in SIMeasurment:
 
 print("--------------------------------------------- hasMeasurement ---------------------------------------------")
 for row in hasMeasurement:
-    cur.execute(f"insert into hasMeasurement values {row};")
+    cur.execute(f"insert into HasMeasurement values {row};")
     print(f"Inserted {row} into hasMeasurement")
 
 print("--------------------------------------------- MeasurementOf ---------------------------------------------")
