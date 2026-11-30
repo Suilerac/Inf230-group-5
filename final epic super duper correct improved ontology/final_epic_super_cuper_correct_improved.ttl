@@ -301,8 +301,17 @@ c:MeasurementOf a owl:ObjectProperty,
    rdfs:label "Room temperature";
    c:MeasurementOf <Room>;
    c:MeasuredValue "295.15"^^xs:float;
+
+   c:MinimumValue "294.85"^^xs:float;
+   c:MaximumValue "295.45"^^xs:float;
+
    c:UncertaintyAbsolute "0.5"^^xs:float;
+   c:UncertaintyPercent "0.169"^^xs:float;
+
    c:ErrorAbsolute "0.3"^^xs:float;
+   c:ErrorPercent "0.102"^^xs:float;
+   
+
    c:SIUnit "K"^^xs:string.
 
 
