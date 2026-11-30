@@ -293,8 +293,16 @@ c:MeasurementOf a owl:ObjectProperty,
    rdfs:label "Room depth";
    c:MeasurementOf <Room>;
    c:MeasuredValue "3.00"^^xs:float;
+
+   c:MinimumValue "2.99"^^xs:float;
+   c:MaximumValue "3.01"^^xs:float;
+
    c:UncertaintyAbsolute "0.01"^^xs:float;
+   c:UncertaintyPercent "0.33"^^xs:float;
+
    c:ErrorAbsolute "0.01"^^xs:float;
+   c:ErrorPercent "0.33"^^xs:float;
+   
    c:SIUnit "m"^^xs:string.
 
 <RoomTemperature> a c:Temperature;
