@@ -1,1 +1,6 @@
+- Which measurements have less than 10% uncertanty?
+- What is the given measurments uncertanty?
+- What is the smallest possible value an object can have, given its uncertainty?
+- What is the biggest possible value an object can have, given its uncertainty?
 - What is the measured value and unit of a given physical property of an object?
+- Which unit is the measurement of the property given for a given object?
