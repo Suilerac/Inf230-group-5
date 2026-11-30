@@ -72,7 +72,7 @@ cur.execute("""
         PhysicalThing_Name varchar(64),
 
         primary key(PhysicalThing_ID)
-    )
+    );
     """)
 
 # Create measurement table
@@ -88,7 +88,7 @@ cur.execute("""
         Error_Percent float,
 
         primary key(Measurement_ID)
-    )
+    );
     """)
 
 # create SIMeasurement table
@@ -111,7 +111,7 @@ cur.execute("""
         primary key(PhysicalThing_ID, Measurement_ID),
         foreign key(PhysicalThing_ID) references PhysicalThing,
         foreign key(Measurement_ID) references Measurement
-    )
+    );
     """)
 
 #  create MeasurementOf table
@@ -123,7 +123,7 @@ cur.execute("""
         primary key(Measurement_ID, PhysicalThing_ID),
         foreign key(Measurement_ID) references Measurement,
         foreign key(PhysicalThing_ID) references PhysicalThing
-    )
+    );
     """)
 
 
@@ -147,7 +147,7 @@ for row in measurements:
 
 print("--------------------------------------------- SIMeasurement ---------------------------------------------")
 for row in SIMeasurment:
-    cur.execute(f"insert into SIMeasurment values {row};")
+    cur.execute(f"insert into SIMeasurement values {row};")
     print(f"Inserted {row} into hasMeasurement")
 
 print("--------------------------------------------- hasMeasurement ---------------------------------------------")
@@ -160,5 +160,7 @@ for row in MeasurementOf:
     cur.execute(f"insert into MeasurementOf values {row};")
     print(f"Inserted {row} into MeasurementOf")
 
+
+print(SIMeasurment)
 conn.commit() # <---------------- This god damn line
 conn.close()

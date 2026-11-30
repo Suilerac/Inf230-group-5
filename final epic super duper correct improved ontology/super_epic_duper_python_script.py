@@ -74,67 +74,6 @@ for row in physical_thing:
     ))
 
 
-# SQL column index -> ontology class
-measurement_types = {
-    6: C.Length,
-    7: C.Mass,
-    8: C.Time,
-    9: C.ElectricCurrent,
-    10: C.Temperature,
-    11: C.AmountOfSubstance
-}
-
-# Create Measurement instances
-for row in measurements:
-    measurement_id = row[0]
-    measurement_title = row[1]
-
-    measurement = DATA[f"Measurement{measurement_id}"]
-
-    # Every measurement is a Measurement
-    g.add((measurement, RDF.type, C.Measurement))
-
-    # Measurement title
-    g.add((
-        measurement,
-        RDFS.label,
-        Literal(measurement_title)
-    ))
-
-    # MeasuredValue
-    g.add((
-        measurement,
-        C.MeasuredValue,
-        Literal(row[2], datatype=XSD.float)
-    ))
-
-    # UncertaintyAbsolute
-    g.add((
-        measurement,
-        C.UncertaintyAbsolute,
-        Literal(row[3], datatype=XSD.float)
-    ))
-
-    # ErrorAbsolute
-    g.add((
-        measurement,
-        C.ErrorAbsolute,
-        Literal(row[4], datatype=XSD.float)
-))
-
-    # Add SIMeasurement superclass if applicable
-    if row[5]:
-        g.add((measurement, RDF.type, C.SIMeasurement))
-
-    # Determine specific measurement class
-    for column, measurement_class in measurement_types.items():
-
-        if row[column]:
-            g.add((
-                measurement,
-                RDF.type,
-                measurement_class))
-
 unit_to_class = {
     "m":   C.Length,
     "kg":  C.Mass,
@@ -145,11 +84,37 @@ unit_to_class = {
     "cd":  C.LuminousIntensity,
 }
 
+# Create Measurement instances
+measurement_props = {
+    1: C.MeasuredValue,
+    2: C.MinimumValue,
+    3: C.MaximumValue,
+    4: C.UncertaintyAbsolute,
+    5: C.UncertaintyPercent,
+    6: C.ErrorAbsolute,
+    7: C.ErrorPercent,
+}
+
+for row in measurements:
+    measurement = DATA[f"Measurement{row[0]}"]
+
+    g.add((measurement, RDF.type, C.Measurement))
+
+    for column, prop in measurement_props.items():
+        if row[column] is not None:
+            g.add((measurement, prop, Literal(row[column], datatype=XSD.float)))
+
+
+    # Add SIMeasurement superclass if applicable
+    if row[5]:
+        g.add((measurement, RDF.type, C.SIMeasurement))
+
+
 for row in SI_measurement:
-    id = row[0]
+    measurment_id = row[0]
     si_unit = row[1]
 
-    m = DATA[f"Measurement{measurement_id}"]
+    m = DATA[f"Measurement{measurment_id}"]
 
     g.add((m, RDF.type, C.SIMeasurement))
     g.add((m, C.SIUnit, Literal(si_unit, datatype=XSD.string)))
