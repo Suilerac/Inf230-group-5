@@ -30,55 +30,6 @@ create table SIMeasurement(
     foreign key(Measurement_ID) references Measurement
 );
 
-create table AmountOfSubstance(
-    Measurement_ID smallint,
-
-    primary key(Measurement_ID),
-    foreign key(Measurement_ID) references SIMeasurement
-);
-
-create table Length(
-    Measurement_ID smallint,
-
-    primary key(Measurement_ID),
-    foreign key(Measurement_ID) references SIMeasurement
-);
-
-create table Mass(
-    Measurement_ID smallint,
-
-    primary key(Measurement_ID),
-    foreign key(Measurement_ID) references SIMeasurement
-);
-
-create table Time(
-    Measurement_ID smallint,
-
-    primary key(Measurement_ID),
-    foreign key(Measurement_ID) references SIMeasurement
-);
-
-create table ElectricCurrent(
-    Measurement_ID smallint,
-
-    primary key(Measurement_ID),
-    foreign key(Measurement_ID) references SIMeasurement
-);
-
-create table Temperature(
-    Measurement_ID smallint,
-
-    primary key(Measurement_ID),
-    foreign key(Measurement_ID) references SIMeasurement
-);
-
-create table LuminousIntensity(
-    Measurement_ID smallint,
-
-    primary key(Measurement_ID),
-    foreign key(Measurement_ID) references SIMeasurement
-);
-
 create table HasMeasurement(
     PhysicalThing_ID smallint,
     Measurement_ID smallint,
@@ -123,4 +74,26 @@ insert into SIMeasurement values(
     (6, "m"),
     (7, "K"),
     (8, "kg")
+)
+
+insert into HasMeasurement values(
+    (1, 1),
+    (1, 2),
+    (1, 3),
+    (1, 4),
+    (2, 5),
+    (2, 6),
+    (2, 7),
+    (3, 8)
+)
+
+insert into MeasurementOf values(
+    (1, 1),
+    (2, 1),
+    (3, 1),
+    (4, 1),
+    (5, 2),
+    (6, 2),
+    (7, 2),
+    (8, 3)
 )
