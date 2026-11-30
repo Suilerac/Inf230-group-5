@@ -29,11 +29,11 @@ def get_rows(filepath: str) -> list:
 
 try:
     conn = mariadb.connect(
-        user="group5",
-        password="group5",
+        user="inf230g15",
+        password="inf230g15",
         host="localhost",
         port=3306,
-        database="inf230E"
+        database="inf230g15"
     )
     print("Connected to database")
 
@@ -48,20 +48,21 @@ print(cur.fetchone())
 
 
 # Drop tables if they exist
-cur.execute("""
-    drop table if exists PhysicalThing;
-    """)
-cur.execute("""
-    drop table if exists Measurement;
-    """)
-cur.execute("""
-    drop table if exists SIMeasurement;
-    """)
+
 cur.execute("""
     drop table if exists HasMeasurement;
     """)
 cur.execute("""
     drop table if exists MeasurementOf;
+    """)
+cur.execute("""
+    drop table if exists SIMeasurement;
+    """)
+cur.execute("""
+    drop table if exists PhysicalThing;
+    """)
+cur.execute("""
+    drop table if exists Measurement;
     """)
 
 # Create Physical thing tables
@@ -128,10 +129,10 @@ cur.execute("""
 
 print("------------------------------------------------ Getting rows ------------------------------------------------")
 PhysicalThing  = get_rows('final epic super duper correct improved ontology/PhysicalThing.csv' )
-measurements   = get_rows('final epic super duper correct improved ontology/measurements.csv'  )
+measurements   = get_rows('final epic super duper correct improved ontology/Measurement.csv'  )
 SIMeasurment   = get_rows('final epic super duper correct improved ontology/SIMeasurement.csv' )
-hasMeasurement = get_rows('final epic super duper correct improved ontology/hasMeasurement.csv')
-MeasurementOf  = get_rows('final epic super duper correct improved ontology/MeasurmentOf.csv'  )
+hasMeasurement = get_rows('final epic super duper correct improved ontology/HasMeasurement.csv')
+MeasurementOf  = get_rows('final epic super duper correct improved ontology/MeasurementOf.csv'  )
 
 print("--------------------------------------------- PhysicalThing ---------------------------------------------")
 for row in PhysicalThing:
@@ -145,7 +146,7 @@ for row in measurements:
 
 
 print("--------------------------------------------- SIMeasurement ---------------------------------------------")
-for row in SIMeasurement:
+for row in SIMeasurment:
     cur.execute(f"insert into SIMeasurment values {row};")
     print(f"Inserted {row} into hasMeasurement")
 

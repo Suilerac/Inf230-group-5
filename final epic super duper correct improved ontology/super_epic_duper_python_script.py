@@ -201,7 +201,7 @@ for row in measurementOf:
 
 # Export JSON-LD
 g.serialize(
-    destination="E2_output.jsonld",
+    destination="final epic super duper correct improved ontology/output.jsonld",
     format="json-ld",
     auto_compact=True)
 
