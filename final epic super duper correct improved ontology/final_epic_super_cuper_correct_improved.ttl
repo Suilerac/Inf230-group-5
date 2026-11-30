@@ -214,32 +214,64 @@ c:MeasurementOf a owl:ObjectProperty,
    rdfs:label "Table width";
    c:MeasurementOf <Table>;
    c:MeasuredValue "1.600"^^xs:float;
+
+   c:MinimumValue "1.599"^^xs:float;
+   c:MaximumValue "1.601"^^xs:float;
+
    c:UncertaintyAbsolute "0.001"^^xs:float;
+   c:UncertaintyPercent "0.0625"^^xs:float;
+   
    c:ErrorAbsolute "0.002"^^xs:float;
+   c:ErrorPercent "0.125"^^xs:float;
+   
    c:SIUnit "m"^^xs:string.
 
 <TableDepth> a c:Length;
    rdfs:label "Table depth";
    c:MeasurementOf <Table>;
    c:MeasuredValue "0.800"^^xs:float;
+
+   c:MinimumValue "0.799"^^xs:float;
+   c:MaximumValue "0.801"^^xs:float;
+
    c:UncertaintyAbsolute "0.001"^^xs:float;
+   c:UncertaintyPercent "0.125"^^xs:float;
+   
    c:ErrorAbsolute "0.001"^^xs:float;
+   c:ErrorPercent "0.125"^^xs:float;
+
    c:SIUnit "m"^^xs:string.
 
 <TableHeight> a c:Length;
    rdfs:label "Table height";
    c:MeasurementOf <Table>;
    c:MeasuredValue "0.750"^^xs:float;
+
+   c:MinimumValue "0.749"^^xs:float;
+   c:MaximumValue "0.751"^^xs:float;
+
    c:UncertaintyAbsolute "0.001"^^xs:float;
-   c:ErrorAbsolute "0.0"^^xs:float;
+   c:UncertaintyPercent "0.13333"^^xs:float;
+
+   c:ErrorAbsolute "0.001"^^xs:float;
+   c:ErrorPercent "0.13333"^^xs:float;
+
    c:SIUnit "m"^^xs:string.
 
 <TableMass> a c:Mass;
    rdfs:label "Table mass";
    c:MeasurementOf <Table>;
    c:MeasuredValue "25.0"^^xs:float;
+
+   c:MinimumValue "24.9"^^xs:float;
+   c:MaximumValue "25.1"^^xs:float;
+
    c:UncertaintyAbsolute "0.1"^^xs:float;
-   c:ErrorAbsolute "0.2"^^xs:float;
+   c:UncertaintyPercent "0.4"^^xs:float;
+
+   c:ErrorAbsolute "0.1"^^xs:float;
+   c:ErrorPercent "0.4"^^xs:float;
+
    c:SIUnit "kg"^^xs:string.
 
 
