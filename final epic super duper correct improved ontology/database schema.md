@@ -1,6 +1,6 @@
 PhysicalThing(<u>ID</u>, Name)
 
-Measurement(<u>ID</u>, Measured_Value, Bound_Value, Maximum_Value, Minimum_Value, Uncertainty_Absolute, Uncertainty_Percent, Error_Absolute
+Measurement(<u>ID</u>, Measured_Value, Minimum_Value, Maximum_Value, Uncertainty_Absolute, Uncertainty_Percent, Error_Absolute
 Error_Percent)
 
 SIMeasurement(<u>ID</u>[Measurement.ID], SIUnit)

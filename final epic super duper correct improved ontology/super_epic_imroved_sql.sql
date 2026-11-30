@@ -12,8 +12,8 @@ create table PhysicalThing(
 create table Measurement(
     Measurement_ID smallint,
     Measured_Value float,
-    Maximum_Value float,
     Minimum_Value float,
+    Maximum_Value float,
     Uncertainty_Absolute float,
     Uncertainty_Percent float,
     Error_Absolute float,
@@ -99,9 +99,17 @@ create table MeasurementOf(
 
 insert into PhysicalThing values(
     (1, "table"),
-    (2, "room")
+    (2, "room"),
+    (3, "chair")
 )
 
 insert into Measurement values(
-    (1, 1.600, )
+    (1, 1.600, 1.559, 1.601, 0.001, 0.0625, 0.002, 0.125),
+    (2, 0.800, 0.799, 0.801, 0.001, 0.125, 0.001, 0.125),
+    (3, 0.750, 0.749, 0.751, 0.001, 0.13333, 0.001, 0.13333),
+    (4, 25.0, 24.9, 25.1, 0.1, 0.4, 0.1, 0.4),
+    (5, 4.00, 3.98, 4.02, 0.02, 0.5, 0.01, 0.25),
+    (6, 3.00, 2.99, 3.01, 0.01, 0.33, 0.01, 0.33),
+    (7, 295.15, 294,85, 295.45, 0.5, 0.169, 0.3, 0.102),
+    (8, 5.00, 4.6, 5.4, 0.4, 8.0, 0.2, 4.0)
 )
