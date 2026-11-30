@@ -48,13 +48,12 @@ create table MeasurementOf(
     foreign key(PhysicalThing_ID) references PhysicalThing
 );
 
-insert into PhysicalThing values(
+insert into PhysicalThing values
     (1, "table"),
     (2, "room"),
-    (3, "chair")
-);
+    (3, "chair");
 
-insert into Measurement values(
+insert into Measurement values
     (1, 1.600, 1.599, 1.601, 0.001, 0.0625, 0.002, 0.125),
     (2, 0.800, 0.799, 0.801, 0.001, 0.125, 0.001, 0.125),
     (3, 0.750, 0.749, 0.751, 0.001, 0.13333, 0.001, 0.13333),
@@ -62,10 +61,9 @@ insert into Measurement values(
     (5, 4.00, 3.98, 4.02, 0.02, 0.5, 0.01, 0.25),
     (6, 3.00, 2.99, 3.01, 0.01, 0.33, 0.01, 0.33),
     (7, 295.15, 294,85, 295.45, 0.5, 0.169, 0.3, 0.102),
-    (8, 5.00, 4.6, 5.4, 0.4, 8.0, 0.2, 4.0)
-);
+    (8, 5.00, 4.6, 5.4, 0.4, 8.0, 0.2, 4.0);
 
-insert into SIMeasurement values(
+insert into SIMeasurement values
     (1, "m"),
     (2, "m"),
     (3, "m"),
@@ -73,10 +71,9 @@ insert into SIMeasurement values(
     (5, "m"),
     (6, "m"),
     (7, "K"),
-    (8, "kg")
-);
+    (8, "kg");
 
-insert into HasMeasurement values(
+insert into HasMeasurement values
     (1, 1),
     (1, 2),
     (1, 3),
@@ -84,8 +81,7 @@ insert into HasMeasurement values(
     (2, 5),
     (2, 6),
     (2, 7),
-    (3, 8)
-);
+    (3, 8);
 
 insert into MeasurementOf values
     (1, 1),
@@ -95,5 +91,9 @@ insert into MeasurementOf values
     (5, 2),
     (6, 2),
     (7, 2),
+<<<<<<< HEAD
     (8, 3)
 ;
+=======
+    (8, 3);
+>>>>>>> b36e86dacbe83367e5239fde15f4f1b1b510e7cc
