@@ -216,51 +216,58 @@ c:MeasurementOf a owl:ObjectProperty,
 # Table measurements
 <TableWidth> a c:Length;
    rdfs:label "Table width";
-   c:MeasurementOf c:Table;
+   c:MeasurementOf c:table;
    c:MeasuredValue "1.600"^^xs:float;
    c:UncertaintyAbsolute "0.001"^^xs:float;
-   c:ErrorAbsolute "0.002"^^xs:float.
+   c:ErrorAbsolute "0.002"^^xs:float;
+   c:SIUnit "m"^^xs:string.
 
 <TableDepth> a c:Length;
    rdfs:label "Table depth";
-   c:MeasurementOf c:Table;
+   c:MeasurementOf c:table;
    c:MeasuredValue "0.800"^^xs:float;
    c:UncertaintyAbsolute "0.001"^^xs:float;
-   c:ErrorAbsolute "0.001"^^xs:float.
+   c:ErrorAbsolute "0.001"^^xs:float;
+   c:SIUnit "m"^^xs:string.
 
 <TableHeight> a c:Length;
    rdfs:label "Table height";
-   c:MeasurementOf c:Table;
+   c:MeasurementOf c:table;
    c:MeasuredValue "0.750"^^xs:float;
    c:UncertaintyAbsolute "0.001"^^xs:float;
-   c:ErrorAbsolute "0.0"^^xs:float.
+   c:ErrorAbsolute "0.0"^^xs:float;
+   c:SIUnit "m"^^xs:string.
 
 <TableMass> a c:Mass;
    rdfs:label "Table mass";
-   c:MeasurementOf c:Table;
+   c:MeasurementOf c:table;
    c:MeasuredValue "25.0"^^xs:float;
    c:UncertaintyAbsolute "0.1"^^xs:float;
-   c:ErrorAbsolute "0.2"^^xs:float.
+   c:ErrorAbsolute "0.2"^^xs:float;
+   c:SIUnit "kg"^^xs:string.
 
 
 # Room measurements
 <RoomWidth> a c:Length;
    rdfs:label "Room width";
-   c:MeasurementOf c:Room;
+   c:MeasurementOf c:room;
    c:MeasuredValue "4.00"^^xs:float;
    c:UncertaintyAbsolute "0.01"^^xs:float;
-   c:ErrorAbsolute "0.02"^^xs:float.
+   c:ErrorAbsolute "0.02"^^xs:float;
+   c:SIUnit "m"^^xs:string.
 
 <RoomDepth> a c:Length;
    rdfs:label "Room depth";
-   c:MeasurementOf c:Room;
+   c:MeasurementOf c:room;
    c:MeasuredValue "3.00"^^xs:float;
    c:UncertaintyAbsolute "0.01"^^xs:float;
-   c:ErrorAbsolute "0.01"^^xs:float.
+   c:ErrorAbsolute "0.01"^^xs:float;
+   c:SIUnit "m"^^xs:string.
 
 <RoomTemperature> a c:Temperature;
    rdfs:label "Room temperature";
-   c:MeasurementOf c:Room;
+   c:MeasurementOf c:room;
    c:MeasuredValue "295.15"^^xs:float;
    c:UncertaintyAbsolute "0.5"^^xs:float;
-   c:ErrorAbsolute "0.3"^^xs:float.
+   c:ErrorAbsolute "0.3"^^xs:float;
+   c:SIUnit "K"^^xs:string.
