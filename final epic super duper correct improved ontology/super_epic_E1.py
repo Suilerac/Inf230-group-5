@@ -46,78 +46,118 @@ cur = conn.cursor()
 cur.execute("SELECT VERSION()")
 print(cur.fetchone())
 
+
 # Drop tables if they exist
-cur.execute("""
-    drop table if exists hasMeasurement;
-    """)
 cur.execute("""
     drop table if exists PhysicalThing;
     """)
 cur.execute("""
-    drop table if exists measurements;
+    drop table if exists Measurement;
     """)
-
-# Create measurements tables
 cur.execute("""
-    create table measurements(
-        measurement_id smallint,
-        measurement_title varchar(32),
-        MeasuredValue float,
-        UncertaintyAbsolute float,
-        ErrorAbsolute float,
-        is_SI bool,
-        is_length bool,
-        is_mass bool,
-        is_time bool,
-        is_ElectricCurrent bool,
-        is_temperature bool,
-        is_mol bool,
-
-        primary key(measurement_id)
-    )
+    drop table if exists SIMeasurement;
+    """)
+cur.execute("""
+    drop table if exists HasMeasurement;
+    """)
+cur.execute("""
+    drop table if exists MeasurementOf;
     """)
 
-# Create physical thing table
+# Create Physical thing tables
 cur.execute("""
     create table PhysicalThing(
-        physical_thing_id smallint,
-        physical_thing_title varchar(32),
-        primary key(physical_thing_id)
+        PhysicalThing_ID smallint,
+        PhysicalThing_Name varchar(64),
+
+        primary key(PhysicalThing_ID)
     )
     """)
 
-# create hasMeasurement table
+# Create measurement table
 cur.execute("""
-    create table hasMeasurement(
-        measurement_id smallint,
-        physical_thing_id smallint,
-        primary key(measurement_id, physical_thing_id),
+    create table Measurement(
+        Measurement_ID smallint,
+        Measured_Value float,
+        Minimum_Value float,
+        Maximum_Value float,
+        Uncertainty_Absolute float,
+        Uncertainty_Percent float,
+        Error_Absolute float,
+        Error_Percent float,
 
-        foreign key(measurement_id) references measurements,
-        foreign key(physical_thing_id) references PhysicalThing
+        primary key(Measurement_ID)
     )
     """)
+
+# create SIMeasurement table
+cur.execute("""
+    create table SIMeasurement(
+        Measurement_ID smallint,
+        SIUnit varchar(32),
+
+        primary key(Measurement_ID),
+        foreign key(Measurement_ID) references Measurement
+    );
+    """)
+
+# create HasMeasurment table
+cur.execute("""
+    create table HasMeasurement(
+        PhysicalThing_ID smallint,
+        Measurement_ID smallint,
+
+        primary key(PhysicalThing_ID, Measurement_ID),
+        foreign key(PhysicalThing_ID) references PhysicalThing,
+        foreign key(Measurement_ID) references Measurement
+    )
+    """)
+
+#  create MeasurementOf table
+cur.execute("""
+    create table MeasurementOf(
+        Measurement_ID smallint,
+        PhysicalThing_ID smallint,
+
+        primary key(Measurement_ID, PhysicalThing_ID),
+        foreign key(Measurement_ID) references Measurement,
+        foreign key(PhysicalThing_ID) references PhysicalThing
+    )
+    """)
+
 
 print("------------------------------------------------ Getting rows ------------------------------------------------")
-measurements = get_rows('opgE/measurements.csv')
-hasMeasurement = get_rows('opgE/hasMeasurement.csv')
-PhysicalThing = get_rows('opgE/PhysicalThing.csv')
-
-print("--------------------------------------------- Measurements ---------------------------------------------")
-for row in measurements:
-    cur.execute(f"insert into measurements values {row};")
-    print(f"Inserted {row} into measurements")
+PhysicalThing  = get_rows('final epic super duper correct improved ontology/PhysicalThing.csv' )
+measurements   = get_rows('final epic super duper correct improved ontology/measurements.csv'  )
+SIMeasurment   = get_rows('final epic super duper correct improved ontology/SIMeasurement.csv' )
+hasMeasurement = get_rows('final epic super duper correct improved ontology/hasMeasurement.csv')
+MeasurementOf  = get_rows('final epic super duper correct improved ontology/MeasurmentOf.csv'  )
 
 print("--------------------------------------------- PhysicalThing ---------------------------------------------")
 for row in PhysicalThing:
     cur.execute(f"insert into PhysicalThing values {row};")
     print(f"Inserted {row} into PhysicalThing")
 
+print("--------------------------------------------- Measurements ---------------------------------------------")
+for row in measurements:
+    cur.execute(f"insert into measurements values {row};")
+    print(f"Inserted {row} into measurements")
+
+
+print("--------------------------------------------- SIMeasurement ---------------------------------------------")
+for row in SIMeasurement:
+    cur.execute(f"insert into SIMeasurment values {row};")
+    print(f"Inserted {row} into hasMeasurement")
+
 print("--------------------------------------------- hasMeasurement ---------------------------------------------")
 for row in hasMeasurement:
     cur.execute(f"insert into hasMeasurement values {row};")
     print(f"Inserted {row} into hasMeasurement")
 
+print("--------------------------------------------- MeasurementOf ---------------------------------------------")
+for row in hasMeasurement:
+    cur.execute(f"insert into MeasurementOf values {row};")
+    print(f"Inserted {row} into hasMeasurement")
 
 conn.commit() # <---------------- This god damn line
 conn.close()
