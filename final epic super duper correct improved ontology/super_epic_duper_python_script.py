@@ -7,11 +7,11 @@ from rdflib.namespace import RDF, RDFS, XSD
 # Database connection
 try:
     conn = mariadb.connect(
-        user="group5",
-        password="group5",
+        user="inf230g15",
+        password="inf230g15",
         host="localhost",
         port=3306,
-        database="inf230E"
+        database="inf230g15"
     )
 
     print("Connected to database")
