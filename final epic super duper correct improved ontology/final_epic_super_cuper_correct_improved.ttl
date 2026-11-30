@@ -285,12 +285,16 @@ c:MeasurementOf a owl:ObjectProperty,
    rdfs:label "Room width";
    c:MeasurementOf <Room>;
    c:MeasuredValue "4.00"^^xs:float;
+
    c:MinimumValue "3.98"^^xs:float;
    c:MinimumValue "4.02"^^xs:float;
+
    c:UncertaintyAbsolute "0.02"^^xs:float;
    c:UncertaintyPercent "0.50"^^xs:float;
+
    c:ErrorAbsolute "0.01"^^xs:float;
    c:ErrorPercent "0.25"^^xs:float;
+
    c:SIUnit "m"^^xs:string.
 
 <RoomDepth> a c:Length;
