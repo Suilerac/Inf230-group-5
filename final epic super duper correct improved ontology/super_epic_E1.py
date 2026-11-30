@@ -156,9 +156,9 @@ for row in hasMeasurement:
     print(f"Inserted {row} into hasMeasurement")
 
 print("--------------------------------------------- MeasurementOf ---------------------------------------------")
-for row in hasMeasurement:
+for row in MeasurementOf:
     cur.execute(f"insert into MeasurementOf values {row};")
-    print(f"Inserted {row} into hasMeasurement")
+    print(f"Inserted {row} into MeasurementOf")
 
 conn.commit() # <---------------- This god damn line
 conn.close()

@@ -87,7 +87,7 @@ insert into HasMeasurement values(
     (3, 8)
 );
 
-insert into MeasurementOf values(
+insert into MeasurementOf values
     (1, 1),
     (2, 1),
     (3, 1),
@@ -96,4 +96,4 @@ insert into MeasurementOf values(
     (6, 2),
     (7, 2),
     (8, 3)
-);
+;
