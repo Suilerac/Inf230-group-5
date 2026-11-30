@@ -24,14 +24,20 @@ except mariadb.Error as e:
 cur = conn.cursor()
 
 # Retrieve SQL data
-cur.execute("SELECT * FROM measurements")
+cur.execute("SELECT * FROM PhysicalThing")
+physical_thing = cur.fetchall()
+
+cur.execute("SELECT * FROM Measurement")
 measurements = cur.fetchall()
 
-cur.execute("SELECT * FROM PhysicalThing")
-physical_things = cur.fetchall()
+cur.execute("SELECT * FROM SIMeasurement")
+SI_measurement = cur.fetchall()
 
-cur.execute("SELECT * FROM hasMeasurement")
-relationships = cur.fetchall()
+cur.execute("SELECT * FROM HasMeasurement")
+has_measurement = cur.fetchall()
+
+cur.execute("SELECT * FROM MeasurementOf")
+measurementOf = cur.fetchall()
 
 # Create RDF graph and namespaces
 g = Graph()
@@ -44,7 +50,7 @@ g.bind("data", DATA)
 
 
 # Create PhysicalThing instances
-for row in physical_things:
+for row in physical_thing:
     physical_thing_id = row[0]
     thing_title = row[1]
 
@@ -129,9 +135,52 @@ for row in measurements:
                 RDF.type,
                 measurement_class))
 
+unit_to_class = {
+    "m":   C.Length,
+    "kg":  C.Mass,
+    "s":   C.Time,
+    "A":   C.ElectricCurrent,
+    "K":   C.Temperature,
+    "mol": C.AmountOfSubstance,
+    "cd":  C.LuminousIntensity,
+}
+
+for row in SI_measurement:
+    id = row[0]
+    si_unit = row[1]
+
+    m = DATA[f"Measurement{measurement_id}"]
+
+    g.add((m, RDF.type, C.SIMeasurement))
+    g.add((m, C.SIUnit, Literal(si_unit, datatype=XSD.string)))
+
+    if si_unit in unit_to_class:
+        g.add((m, RDF.type, unit_to_class[si_unit]))
+
+
 
 # Create relationships
-for row in relationships:
+for row in has_measurement:
+    measurement_id = row[0]
+    physical_thing_id = row[1]
+
+    measurement = DATA[f"Measurement{measurement_id}"]
+    thing = DATA[f"PhysicalThing{physical_thing_id}"]
+
+    # PhysicalThing has a measurement
+    g.add((
+        thing,
+        C.HasMeasurement,
+        measurement))
+
+    # Measurement belongs to a physical thing
+    g.add((
+        measurement,
+        C.MeasurementOf,
+        thing))
+
+
+for row in measurementOf:
     measurement_id = row[0]
     physical_thing_id = row[1]
 
