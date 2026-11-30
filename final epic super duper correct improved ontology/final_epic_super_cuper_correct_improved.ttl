@@ -12,7 +12,7 @@
 #
 @prefix dcterms: <http://purl.org/dc/terms/>.
 
-@prefix c: <https://home.bawue.de/~horsch/teaching/inf230/lab/inf230-oppgaave-C.html#>.
+@prefix c: <https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html>.
 
 # some basic metadata
 #
@@ -209,6 +209,11 @@ c:MeasurementOf a owl:ObjectProperty,
    rdfs:label "Room";
    c:HasMeasurement <RoomWidth>, <RoomDepth>, <RoomTemperature>.
 
+<Chair> a c:PhysicalThing;
+   c:Name "chair";
+   rdfs:label "Chair";
+   c:HasMeasurement <ChairMass>.
+
 # Table measurements
 <TableWidth> a c:Length;
    rdfs:label "Table width";
@@ -299,3 +304,17 @@ c:MeasurementOf a owl:ObjectProperty,
    c:UncertaintyAbsolute "0.5"^^xs:float;
    c:ErrorAbsolute "0.3"^^xs:float;
    c:SIUnit "K"^^xs:string.
+
+
+# Chair measurements
+<ChairMass> a c:Mass;
+   rdfs:label "Chair mass";
+   c:MeasurementOf <Chair>;
+   c:MeasuredValue "5.00"^^xs:float;
+   c:UncertaintyAbsolute "0.4"^^xs:float;
+   c:UncertaintyPercent "8.0"^^xs:float;
+   c:ErrorAbsolute "0.2"^^xs:float;
+   c:ErrorPercent "4.0"^^xs:float;
+   c:MinimumValue "4.6"^^xs:float;
+   c:MaximumValue "5.4"^^xs:float;
+   c:SIUnit "kg"^^xs:string.
