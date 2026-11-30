@@ -83,45 +83,45 @@ c:SIMeasurement a owl:Class;
 
 c:Length a owl:Class;
    rdfs:subClassOf c:SIMeasurement;
-   skos:definition "base measurement of the physical thing along one dimension"@en.
+   skos:definition "SI measurement of the physical thing along one dimension"@en.
 
 ### Mass ###
 
 c:Mass a owl:Class;
    rdfs:subClassOf c:SIMeasurement;
-   skos:definition "base measurement of the amount of matter in a physical thing"@en.
+   skos:definition "SI measurement of the amount of matter in a physical thing"@en.
 
 ### Time ###
 
 c:Time a owl:Class;
    rdfs:subClassOf c:SIMeasurement;
-   skos:definition "base measurement of a duration"@en.
+   skos:definition "SI measurement of a duration"@en.
 
 ### ElectricCurrent ###
 
 c:ElectricCurrent a owl:Class;
    rdfs:subClassOf c:SIMeasurement;
-   skos:definition "base measurement of the electric charge through a physical thing"@en.
+   skos:definition "SI measurement of the electric charge through a physical thing"@en.
 
 ### Temperature ###
 
 c:Temperature a owl:Class;
    rdfs:subClassOf c:SIMeasurement;
-   skos:definition "base measurement of the thermal energy"@en.
+   skos:definition "SI measurement of the thermal energy"@en.
 
 ### AmountOfSubstance ###
 
 c:AmountOfSubstance a owl:Class;
    rdfs:subClassOf c:SIMeasurement;
    skos:altLabel "mol"@en;
-   skos:definition "base measurement of the number of entities"@en.
+   skos:definition "SI measurement of the number of entities"@en.
 
 ### LuminousIntensity ###
 
 c:LuminousIntensity a owl:Class;
    rdfs:subClassOf c:SIMeasurement;
    skos:altLabel "light level"@en;
-   skos:definition "light emitted by a physical thing"@en.
+   skos:definition "SI measurement of light emitted by a physical thing"@en.
 
 
 ### Datatype properties ###
