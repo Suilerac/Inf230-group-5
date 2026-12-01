@@ -1,12 +1,12 @@
 
-import pymysql
+import mariadb
 import sys
 from rdflib import Graph, Namespace, Literal
 from rdflib.namespace import RDF, RDFS, XSD
 
 # Database connection
 try:
-    conn = pymysql.connect(
+    conn = mariadb.connect(
         user="inf230g15",
         password="inf230g15",
         host="localhost",
@@ -16,7 +16,7 @@ try:
 
     print("Connected to database")
 
-except pymysql.Error as e:
+except mariadb.Error as e:
     print(f"Error: {e}")
     sys.exit(1)
 

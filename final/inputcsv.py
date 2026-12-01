@@ -1,4 +1,4 @@
-import pymysql
+import mariadb
 import sys
 
 
@@ -29,7 +29,7 @@ def get_rows(filepath: str) -> list:
 
 
 try:
-    conn = pymysql.connect(
+    conn = mariadb.connect(
         user="inf230g15",
         password="inf230g15",
         host="localhost",
@@ -38,7 +38,7 @@ try:
     )
     print("Connected to database")
 
-except pymysql.Error as e:
+except mariadb.Error as e:
     print(f"Error: {e}")
     sys.exit(1)
 

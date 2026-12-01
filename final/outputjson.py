@@ -42,7 +42,7 @@ measurementOf = cur.fetchall()
 # Create RDF graph and namespaces
 g = Graph()
 
-C = Namespace("https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html")
+C = Namespace("https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html#")
 g.bind("c", C)
 
 DATA = Namespace("https://home.bawue.de/~horsch/teaching/inf230/lab/data#")

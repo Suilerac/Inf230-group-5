@@ -12,7 +12,7 @@
 #
 @prefix dcterms: <http://purl.org/dc/terms/>.
 
-@prefix c: <https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html>.
+@prefix c: <https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html#>.
 
 # some basic metadata
 #
@@ -287,7 +287,7 @@ c:MeasurementOf a owl:ObjectProperty,
    c:MeasuredValue "4.00"^^xs:float;
 
    c:MinimumValue "3.98"^^xs:float;
-   c:MinimumValue "4.02"^^xs:float;
+   c:MaximumValue "4.02"^^xs:float;
 
    c:UncertaintyAbsolute "0.02"^^xs:float;
    c:UncertaintyPercent "0.50"^^xs:float;
