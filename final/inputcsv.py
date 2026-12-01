@@ -1,4 +1,4 @@
-import mariadb
+import pymysql
 import sys
 
 
@@ -29,7 +29,7 @@ def get_rows(filepath: str) -> list:
 
 
 try:
-    conn = mariadb.connect(
+    conn = pymysql.connect(
         user="inf230g15",
         password="inf230g15",
         host="localhost",
@@ -38,7 +38,7 @@ try:
     )
     print("Connected to database")
 
-except mariadb.Error as e:
+except pymysql.Error as e:
     print(f"Error: {e}")
     sys.exit(1)
 
@@ -129,11 +129,11 @@ cur.execute("""
 
 
 print("------------------------------------------------ Getting rows ------------------------------------------------")
-PhysicalThing  = get_rows('final epic super duper correct improved ontology/PhysicalThing.csv' )
-Measurement    = get_rows('final epic super duper correct improved ontology/Measurement.csv'  )
-SIMeasurment   = get_rows('final epic super duper correct improved ontology/SIMeasurement.csv' )
-HasMeasurement = get_rows('final epic super duper correct improved ontology/HasMeasurement.csv')
-MeasurementOf  = get_rows('final epic super duper correct improved ontology/MeasurementOf.csv'  )
+PhysicalThing  = get_rows('final/PhysicalThing.csv' )
+Measurement    = get_rows('final/Measurement.csv'  )
+SIMeasurment   = get_rows('final/SIMeasurement.csv' )
+HasMeasurement = get_rows('final/HasMeasurement.csv')
+MeasurementOf  = get_rows('final/MeasurementOf.csv'  )
 
 print("--------------------------------------------- PhysicalThing ---------------------------------------------")
 for row in PhysicalThing:
