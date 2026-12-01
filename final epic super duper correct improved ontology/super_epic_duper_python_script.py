@@ -42,7 +42,7 @@ measurementOf = cur.fetchall()
 # Create RDF graph and namespaces
 g = Graph()
 
-C = Namespace("https://home.bawue.de/~horsch/teaching/inf230/lab/inf230-oppgaave-C.html#")
+C = Namespace("https://home.bawue.de/~horsch/teaching/inf230/lab/skriftleg-levering.html")
 g.bind("c", C)
 
 DATA = Namespace("https://home.bawue.de/~horsch/teaching/inf230/lab/data#")
@@ -105,9 +105,12 @@ for row in measurements:
             g.add((measurement, prop, Literal(row[column], datatype=XSD.float)))
 
 
-    # Add SIMeasurement superclass if applicable
+"""    
+Tror ikke denne er nødvendig
+# Add SIMeasurement superclass if applicable
     if row[5]:
         g.add((measurement, RDF.type, C.SIMeasurement))
+"""
 
 
 for row in SI_measurement:
@@ -126,6 +129,15 @@ for row in SI_measurement:
 
 # Create relationships
 for row in has_measurement:
+    g.add((DATA[f"PhysicalThing{row[0]}"], C.HasMeasurement, DATA[f"Measurement{row[1]}"]))
+
+for row in measurementOf:
+    g.add((DATA[f"Measurement{row[0]}"], C.MeasurementOf, DATA[f"PhysicalThing{row[1]}"]))
+
+
+"""
+Tror løsninga over er litt enklere
+for row in has_measurement:
     measurement_id = row[0]
     physical_thing_id = row[1]
 
@@ -143,6 +155,7 @@ for row in has_measurement:
         measurement,
         C.MeasurementOf,
         thing))
+"""
 
 
 for row in measurementOf:

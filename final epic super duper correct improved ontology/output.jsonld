@@ -33,6 +33,212 @@
   },
   "@graph": [
     {
+      "@id": "data:Measurement4",
+      "@type": [
+        "c:Measurement",
+        "c:SIMeasurement",
+        "c:Mass"
+      ],
+      "c:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.1"
+      },
+      "c:ErrorPercent": {
+        "@type": "xsd:float",
+        "@value": "0.4"
+      },
+      "c:MaximumValue": {
+        "@type": "xsd:float",
+        "@value": "25.1"
+      },
+      "c:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "25.0"
+      },
+      "c:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
+      "c:MinimumValue": {
+        "@type": "xsd:float",
+        "@value": "24.9"
+      },
+      "c:SIUnit": "kg",
+      "c:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.1"
+      },
+      "c:UncertaintyPercent": {
+        "@type": "xsd:float",
+        "@value": "0.4"
+      }
+    },
+    {
+      "@id": "data:Measurement1",
+      "@type": [
+        "c:Measurement",
+        "c:SIMeasurement",
+        "c:Length"
+      ],
+      "c:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.002"
+      },
+      "c:ErrorPercent": {
+        "@type": "xsd:float",
+        "@value": "0.125"
+      },
+      "c:MaximumValue": {
+        "@type": "xsd:float",
+        "@value": "1.601"
+      },
+      "c:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "1.6"
+      },
+      "c:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
+      "c:MinimumValue": {
+        "@type": "xsd:float",
+        "@value": "1.599"
+      },
+      "c:SIUnit": "m",
+      "c:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.001"
+      },
+      "c:UncertaintyPercent": {
+        "@type": "xsd:float",
+        "@value": "0.0625"
+      }
+    },
+    {
+      "@id": "data:Measurement2",
+      "@type": [
+        "c:Measurement",
+        "c:SIMeasurement",
+        "c:Length"
+      ],
+      "c:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.001"
+      },
+      "c:ErrorPercent": {
+        "@type": "xsd:float",
+        "@value": "0.125"
+      },
+      "c:MaximumValue": {
+        "@type": "xsd:float",
+        "@value": "0.801"
+      },
+      "c:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "0.8"
+      },
+      "c:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
+      "c:MinimumValue": {
+        "@type": "xsd:float",
+        "@value": "0.799"
+      },
+      "c:SIUnit": "m",
+      "c:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.001"
+      },
+      "c:UncertaintyPercent": {
+        "@type": "xsd:float",
+        "@value": "0.125"
+      }
+    },
+    {
+      "@id": "data:Measurement6",
+      "@type": [
+        "c:Measurement",
+        "c:SIMeasurement",
+        "c:Length"
+      ],
+      "c:ErrorAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.01"
+      },
+      "c:ErrorPercent": {
+        "@type": "xsd:float",
+        "@value": "0.33"
+      },
+      "c:MaximumValue": {
+        "@type": "xsd:float",
+        "@value": "3.01"
+      },
+      "c:MeasuredValue": {
+        "@type": "xsd:float",
+        "@value": "3.0"
+      },
+      "c:MeasurementOf": {
+        "@id": "data:PhysicalThing2"
+      },
+      "c:MinimumValue": {
+        "@type": "xsd:float",
+        "@value": "2.99"
+      },
+      "c:SIUnit": "m",
+      "c:UncertaintyAbsolute": {
+        "@type": "xsd:float",
+        "@value": "0.01"
+      },
+      "c:UncertaintyPercent": {
+        "@type": "xsd:float",
+        "@value": "0.33"
+      }
+    },
+    {
+      "@id": "data:PhysicalThing3",
+      "@type": "c:PhysicalThing",
+      "c:HasMeasurement": {
+        "@id": "data:Measurement8"
+      },
+      "c:Name": "chair",
+      "rdfs:label": "chair"
+    },
+    {
+      "@id": "data:PhysicalThing2",
+      "@type": "c:PhysicalThing",
+      "c:HasMeasurement": [
+        {
+          "@id": "data:Measurement5"
+        },
+        {
+          "@id": "data:Measurement6"
+        },
+        {
+          "@id": "data:Measurement7"
+        }
+      ],
+      "c:Name": "room",
+      "rdfs:label": "room"
+    },
+    {
+      "@id": "data:PhysicalThing1",
+      "@type": "c:PhysicalThing",
+      "c:HasMeasurement": [
+        {
+          "@id": "data:Measurement1"
+        },
+        {
+          "@id": "data:Measurement2"
+        },
+        {
+          "@id": "data:Measurement3"
+        },
+        {
+          "@id": "data:Measurement4"
+        }
+      ],
+      "c:Name": "table",
+      "rdfs:label": "table"
+    },
+    {
       "@id": "data:Measurement5",
       "@type": [
         "c:Measurement",
@@ -95,14 +301,9 @@
         "@type": "xsd:float",
         "@value": "0.75"
       },
-      "c:MeasurementOf": [
-        {
-          "@id": "data:PhysicalThing8"
-        },
-        {
-          "@id": "data:PhysicalThing1"
-        }
-      ],
+      "c:MeasurementOf": {
+        "@id": "data:PhysicalThing1"
+      },
       "c:MinimumValue": {
         "@type": "xsd:float",
         "@value": "0.749"
@@ -115,261 +316,6 @@
       "c:UncertaintyPercent": {
         "@type": "xsd:float",
         "@value": "0.13333"
-      }
-    },
-    {
-      "@id": "data:Measurement4",
-      "@type": [
-        "c:Measurement",
-        "c:SIMeasurement",
-        "c:Mass"
-      ],
-      "c:ErrorAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.1"
-      },
-      "c:ErrorPercent": {
-        "@type": "xsd:float",
-        "@value": "0.4"
-      },
-      "c:MaximumValue": {
-        "@type": "xsd:float",
-        "@value": "25.1"
-      },
-      "c:MeasuredValue": {
-        "@type": "xsd:float",
-        "@value": "25.0"
-      },
-      "c:MeasurementOf": {
-        "@id": "data:PhysicalThing1"
-      },
-      "c:MinimumValue": {
-        "@type": "xsd:float",
-        "@value": "24.9"
-      },
-      "c:SIUnit": "kg",
-      "c:UncertaintyAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.1"
-      },
-      "c:UncertaintyPercent": {
-        "@type": "xsd:float",
-        "@value": "0.4"
-      }
-    },
-    {
-      "@id": "data:PhysicalThing5",
-      "c:HasMeasurement": {
-        "@id": "data:Measurement2"
-      }
-    },
-    {
-      "@id": "data:PhysicalThing1",
-      "@type": "c:PhysicalThing",
-      "c:HasMeasurement": [
-        {
-          "@id": "data:Measurement1"
-        },
-        {
-          "@id": "data:Measurement2"
-        },
-        {
-          "@id": "data:Measurement3"
-        },
-        {
-          "@id": "data:Measurement4"
-        }
-      ],
-      "c:Name": "table",
-      "rdfs:label": "table"
-    },
-    {
-      "@id": "data:PhysicalThing7",
-      "c:HasMeasurement": {
-        "@id": "data:Measurement2"
-      }
-    },
-    {
-      "@id": "data:PhysicalThing4",
-      "c:HasMeasurement": {
-        "@id": "data:Measurement1"
-      }
-    },
-    {
-      "@id": "data:PhysicalThing2",
-      "@type": "c:PhysicalThing",
-      "c:HasMeasurement": [
-        {
-          "@id": "data:Measurement1"
-        },
-        {
-          "@id": "data:Measurement5"
-        },
-        {
-          "@id": "data:Measurement6"
-        },
-        {
-          "@id": "data:Measurement7"
-        }
-      ],
-      "c:Name": "room",
-      "rdfs:label": "room"
-    },
-    {
-      "@id": "data:PhysicalThing8",
-      "c:HasMeasurement": {
-        "@id": "data:Measurement3"
-      }
-    },
-    {
-      "@id": "data:PhysicalThing6",
-      "c:HasMeasurement": {
-        "@id": "data:Measurement2"
-      }
-    },
-    {
-      "@id": "data:Measurement6",
-      "@type": [
-        "c:Measurement",
-        "c:SIMeasurement",
-        "c:Length"
-      ],
-      "c:ErrorAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.01"
-      },
-      "c:ErrorPercent": {
-        "@type": "xsd:float",
-        "@value": "0.33"
-      },
-      "c:MaximumValue": {
-        "@type": "xsd:float",
-        "@value": "3.01"
-      },
-      "c:MeasuredValue": {
-        "@type": "xsd:float",
-        "@value": "3.0"
-      },
-      "c:MeasurementOf": {
-        "@id": "data:PhysicalThing2"
-      },
-      "c:MinimumValue": {
-        "@type": "xsd:float",
-        "@value": "2.99"
-      },
-      "c:SIUnit": "m",
-      "c:UncertaintyAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.01"
-      },
-      "c:UncertaintyPercent": {
-        "@type": "xsd:float",
-        "@value": "0.33"
-      }
-    },
-    {
-      "@id": "data:PhysicalThing3",
-      "@type": "c:PhysicalThing",
-      "c:HasMeasurement": [
-        {
-          "@id": "data:Measurement1"
-        },
-        {
-          "@id": "data:Measurement8"
-        }
-      ],
-      "c:Name": "chair",
-      "rdfs:label": "chair"
-    },
-    {
-      "@id": "data:Measurement1",
-      "@type": [
-        "c:Measurement",
-        "c:SIMeasurement",
-        "c:Length"
-      ],
-      "c:ErrorAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.002"
-      },
-      "c:ErrorPercent": {
-        "@type": "xsd:float",
-        "@value": "0.125"
-      },
-      "c:MaximumValue": {
-        "@type": "xsd:float",
-        "@value": "1.601"
-      },
-      "c:MeasuredValue": {
-        "@type": "xsd:float",
-        "@value": "1.6"
-      },
-      "c:MeasurementOf": [
-        {
-          "@id": "data:PhysicalThing1"
-        },
-        {
-          "@id": "data:PhysicalThing2"
-        },
-        {
-          "@id": "data:PhysicalThing3"
-        },
-        {
-          "@id": "data:PhysicalThing4"
-        }
-      ],
-      "c:MinimumValue": {
-        "@type": "xsd:float",
-        "@value": "1.599"
-      },
-      "c:SIUnit": "m",
-      "c:UncertaintyAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.001"
-      },
-      "c:UncertaintyPercent": {
-        "@type": "xsd:float",
-        "@value": "0.0625"
-      }
-    },
-    {
-      "@id": "data:Measurement7",
-      "@type": [
-        "c:Measurement",
-        "c:SIMeasurement",
-        "c:Temperature"
-      ],
-      "c:ErrorAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.3"
-      },
-      "c:ErrorPercent": {
-        "@type": "xsd:float",
-        "@value": "0.102"
-      },
-      "c:MaximumValue": {
-        "@type": "xsd:float",
-        "@value": "295.45"
-      },
-      "c:MeasuredValue": {
-        "@type": "xsd:float",
-        "@value": "295.15"
-      },
-      "c:MeasurementOf": {
-        "@id": "data:PhysicalThing2"
-      },
-      "c:MinimumValue": {
-        "@type": "xsd:float",
-        "@value": "294.85"
-      },
-      "c:SIUnit": "K",
-      "c:UncertaintyAbsolute": {
-        "@type": "xsd:float",
-        "@value": "0.5"
-      },
-      "c:UncertaintyPercent": {
-        "@type": "xsd:float",
-        "@value": "0.169"
       }
     },
     {
@@ -413,54 +359,43 @@
       }
     },
     {
-      "@id": "data:Measurement2",
+      "@id": "data:Measurement7",
       "@type": [
         "c:Measurement",
         "c:SIMeasurement",
-        "c:Length"
+        "c:Temperature"
       ],
       "c:ErrorAbsolute": {
         "@type": "xsd:float",
-        "@value": "0.001"
+        "@value": "0.3"
       },
       "c:ErrorPercent": {
         "@type": "xsd:float",
-        "@value": "0.125"
+        "@value": "0.102"
       },
       "c:MaximumValue": {
         "@type": "xsd:float",
-        "@value": "0.801"
+        "@value": "295.45"
       },
       "c:MeasuredValue": {
         "@type": "xsd:float",
-        "@value": "0.8"
+        "@value": "295.15"
       },
-      "c:MeasurementOf": [
-        {
-          "@id": "data:PhysicalThing5"
-        },
-        {
-          "@id": "data:PhysicalThing6"
-        },
-        {
-          "@id": "data:PhysicalThing7"
-        },
-        {
-          "@id": "data:PhysicalThing1"
-        }
-      ],
+      "c:MeasurementOf": {
+        "@id": "data:PhysicalThing2"
+      },
       "c:MinimumValue": {
         "@type": "xsd:float",
-        "@value": "0.799"
+        "@value": "294.85"
       },
-      "c:SIUnit": "m",
+      "c:SIUnit": "K",
       "c:UncertaintyAbsolute": {
         "@type": "xsd:float",
-        "@value": "0.001"
+        "@value": "0.5"
       },
       "c:UncertaintyPercent": {
         "@type": "xsd:float",
-        "@value": "0.125"
+        "@value": "0.169"
       }
     }
   ]
