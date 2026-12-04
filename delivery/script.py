@@ -122,11 +122,11 @@ cur.execute("""
 
 
 print("------------------------------------------------ Getting rows ------------------------------------------------")
-PhysicalThing  = get_rows("final/PhysicalThing.csv")
-Measurement    = get_rows("final/Measurement.csv")
-SIMeasurement  = get_rows("final/SIMeasurement.csv")
-HasMeasurement = get_rows("final/HasMeasurement.csv")
-MeasurementOf  = get_rows("final/MeasurementOf.csv")
+PhysicalThing  = get_rows("PhysicalThing.csv")
+Measurement    = get_rows("Measurement.csv")
+SIMeasurement  = get_rows("SIMeasurement.csv")
+HasMeasurement = get_rows("HasMeasurement.csv")
+MeasurementOf  = get_rows("MeasurementOf.csv")
 
 print("----------------------------------------- Inserting rows ---------------------------------------------")
 
@@ -215,7 +215,7 @@ measurement_props = {
 for row in measurements:
     measurement = DATA[f"Measurement{row[0]}"]
     id = row[0]
-    cur.execute(f"select * from SIMeasurement where Measurement_ID = ?;", (id,))
+    cur.execute("select * from SIMeasurement where Measurement_ID = ?;", (id,))
     result = cur.fetchall()
     # Measurement is an SI Measurement
     if len(result) > 0:
@@ -254,7 +254,7 @@ for row in measurementOf:
 
 # Export JSON-LD
 g.serialize(
-    destination="final/output.jsonld",
+    destination="output.jsonld",
     format="json-ld",
     auto_compact=True)
 
