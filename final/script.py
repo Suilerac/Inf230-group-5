@@ -14,12 +14,10 @@ def get_rows(filepath: str) -> list:
 
     :param filepath: String of the relative path of the CSV file
     """
-    rows = []
-    with open(filepath, 'r', newline='') as file:
-        reader = csv.reader(file)
-        next(reader)  # Skip header
-        rows = [tuple(record) for record in reader]
-    return rows
+    with open(filepath, 'r', newline="", encoding="utf8") as f:
+        reader = csv.reader(f, skipinitialspace=True)
+        next(reader)
+        return [tuple(row) for row in reader]
 
 
 try:
@@ -217,7 +215,7 @@ measurement_props = {
 for row in measurements:
     measurement = DATA[f"Measurement{row[0]}"]
     id = row[0]
-    cur.execute(f"select * from SIMeasurement where Measurement_ID = {id};")
+    cur.execute(f"select * from SIMeasurement where Measurement_ID = ?;", (id,))
     result = cur.fetchall()
     # Measurement is an SI Measurement
     if len(result) > 0:
