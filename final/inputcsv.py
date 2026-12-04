@@ -1,30 +1,23 @@
 import mariadb
 import sys
+import csv
 
 
 def get_rows(filepath: str) -> list:
     """
     Processes a CSV file and returns a list of strings
     where the strings are the rows of the CSV file
-    given in a SQL friendly syntax for\n
+    given in a SQL friendly syntax for
     INSERT INTO *table* VALUES *row*
 
     :param filepath: String of the relative path of the CSV file
     """
-    rows = []  # List of SQL friendly value strings
-    with open(filepath, 'r') as file:
-        file.readline()  # Header
-        lines = file.readlines()
-        # Goes through each line in the CSV file
-        # Builds a string of each line in the format
-        # (val1, val2, val3, ..., valn)
-        for line in lines:
-            line = line.strip().split(',')
-            row = "("
-            for item in line[:-1]:
-                row += f'{item}, '
-            row += f'{line[-1]})'
-            rows.append(row)
+    rows = []
+    with open(filepath, 'r', newline='') as file:
+        reader = csv.reader(file)
+        next(reader)  # Skip header
+        for record in reader:
+            rows.append(f'({",".join(record)})')
     return rows
 
 
