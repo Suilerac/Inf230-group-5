@@ -2,7 +2,6 @@ import mariadb
 import sys
 import csv
 
-import csv
 
 def get_rows(filepath: str) -> list:
     """
@@ -17,8 +16,7 @@ def get_rows(filepath: str) -> list:
     with open(filepath, 'r', newline='') as file:
         reader = csv.reader(file)
         next(reader)  # Skip header
-        for record in reader:
-            rows.append(f'({",".join(record)})')
+        rows = [tuple(r for r in record) for record in reader]
     return rows
 
 
