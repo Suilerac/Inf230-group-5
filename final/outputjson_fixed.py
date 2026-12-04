@@ -98,7 +98,7 @@ measurement_props = {
 for row in measurements:
     measurement = DATA[f"Measurement{row[0]}"]
     id = row[0]
-    cur.execute(f"select * from SIMeasurement where Measurement_ID = {id};")
+    cur.execute("select * from SIMeasurement where Measurement_ID = ?", (id,))
     result = cur.fetchall()
     # Measurement is an SI Measurement
     if len(result) > 0:
