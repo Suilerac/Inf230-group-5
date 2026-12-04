@@ -1,6 +1,6 @@
 - What measurements have less than 2% error?
 - What is a given measurement's absolute uncertainty?
-- What is the smallest possible value a given measurement can have?
-- What is the biggest possible value a given measurement can have?
+- What is the range of possible values a given measurement can have?
+- What is the SI unit of a given measurement?
 - What physical thing is a given measurement a measurement of?
-- What measurements of a physical thing measure length?
+- What is the measured temperature of a given physical thing?
