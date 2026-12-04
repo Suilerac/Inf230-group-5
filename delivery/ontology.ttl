@@ -16,8 +16,8 @@
 
 # some basic metadata
 #
-<https://home.bawue.de/~horsch/teaching/inf230/material/group5.ttl> a owl:Ontology;
-   dcterms:title "Uncertainties and errors in physical quantities, group 5"@en;
+<https://home.bawue.de/~horsch/teaching/inf230/material/group15.ttl> a owl:Ontology;
+   dcterms:title "Uncertainties and errors in physical quantities, group 15"@en;
    dcterms:license <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
 
 

@@ -1,6 +1,6 @@
-drop database INF230G15;
-create database INF230G15;
-use INF230G15;
+drop database inf230g15;
+create database inf230g15;
+use inf230g15;
 
 drop table if exists HasMeasurement;
 drop table if exists MeasurementOf;
