@@ -122,11 +122,11 @@ cur.execute("""
 
 
 print("------------------------------------------------ Getting rows ------------------------------------------------")
-PhysicalThing  = read_csv("final/PhysicalThing.csv")
-Measurement    = read_csv("final/Measurement.csv")
-SIMeasurement  = read_csv("final/SIMeasurement.csv")
-HasMeasurement = read_csv("final/HasMeasurement.csv")
-MeasurementOf  = read_csv("final/MeasurementOf.csv")
+PhysicalThing  = get_rows("final/PhysicalThing.csv")
+Measurement    = get_rows("final/Measurement.csv")
+SIMeasurement  = get_rows("final/SIMeasurement.csv")
+HasMeasurement = get_rows("final/HasMeasurement.csv")
+MeasurementOf  = get_rows("final/MeasurementOf.csv")
 
 print("----------------------------------------- Inserting rows ---------------------------------------------")
 
