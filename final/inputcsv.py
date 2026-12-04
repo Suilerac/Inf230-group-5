@@ -1,32 +1,15 @@
 import mariadb
 import sys
 
+import csv
 
-def get_rows(filepath: str) -> list:
-    """
-    Processes a CSV file and returns a list of strings
-    where the strings are the rows of the CSV file
-    given in a SQL friendly syntax for\n
-    INSERT INTO *table* VALUES *row*
-
-    :param filepath: String of the relative path of the CSV file
-    """
-    rows = []  # List of SQL friendly value strings
-    with open(filepath, 'r') as file:
-        file.readline()  # Header
-        lines = file.readlines()
-        # Goes through each line in the CSV file
-        # Builds a string of each line in the format
-        # (val1, val2, val3, ..., valn)
-        for line in lines:
-            line = line.strip().split(',')
-            row = "("
-            for item in line[:-1]:
-                row += f'{item}, '
-            row += f'{line[-1]})'
-            rows.append(row)
-    return rows
-
+# Helper function
+def read_csv(path):
+    with open(path, 'r', newline="", encoding="utf8") as f:
+        reader = csv.reader(f, skipinitialspace=True)
+        next(reader)
+        return [tuple(row) for row in reader]
+    
 
 try:
     conn = mariadb.connect(
@@ -46,7 +29,6 @@ cur = conn.cursor()
 
 cur.execute("SELECT VERSION()")
 print(cur.fetchone())
-
 
 # Drop tables if they exist
 
@@ -129,37 +111,19 @@ cur.execute("""
 
 
 print("------------------------------------------------ Getting rows ------------------------------------------------")
-PhysicalThing  = get_rows('final/PhysicalThing.csv' )
-Measurement    = get_rows('final/Measurement.csv'  )
-SIMeasurment   = get_rows('final/SIMeasurement.csv' )
-HasMeasurement = get_rows('final/HasMeasurement.csv')
-MeasurementOf  = get_rows('final/MeasurementOf.csv'  )
+PhysicalThing  = read_csv("final/PhysicalThing.csv")
+Measurement    = read_csv("final/Measurement.csv")
+SIMeasurement  = read_csv("final/SIMeasurement.csv")
+HasMeasurement = read_csv("final/HasMeasurement.csv")
+MeasurementOf  = read_csv("final/MeasurementOf.csv")
 
-print("--------------------------------------------- PhysicalThing ---------------------------------------------")
-for row in PhysicalThing:
-    cur.execute(f"insert into PhysicalThing values {row};")
-    print(f"Inserted {row} into PhysicalThing")
+print("----------------------------------------- Inserting rows ---------------------------------------------")
 
-print("--------------------------------------------- Measurements ---------------------------------------------")
-for row in Measurement:
-    cur.execute(f"insert into Measurement values {row};")
-    print(f"Inserted {row} into measurements")
-
-
-print("--------------------------------------------- SIMeasurement ---------------------------------------------")
-for row in SIMeasurment:
-    cur.execute(f"insert into SIMeasurement values {row};")
-    print(f"Inserted {row} into hasMeasurement")
-
-print("--------------------------------------------- hasMeasurement ---------------------------------------------")
-for row in HasMeasurement:
-    cur.execute(f"insert into HasMeasurement values {row};")
-    print(f"Inserted {row} into hasMeasurement")
-
-print("--------------------------------------------- MeasurementOf ---------------------------------------------")
-for row in MeasurementOf:
-    cur.execute(f"insert into MeasurementOf values {row};")
-    print(f"Inserted {row} into MeasurementOf")
+cur.executemany("insert into PhysicalThing values (?, ?)", PhysicalThing)
+cur.executemany("insert into Measurement values (?, ?, ?, ?, ?, ?, ?, ?)", Measurement)
+cur.executemany("insert into SIMeasurement values (?, ?)", SIMeasurement)
+cur.executemany("insert into HasMeasurement values (?, ?)", HasMeasurement)
+cur.executemany("insert into MeasurementOf values (?, ?)", MeasurementOf)
 
 conn.commit()
 conn.close()
