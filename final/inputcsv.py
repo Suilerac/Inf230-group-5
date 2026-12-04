@@ -16,7 +16,7 @@ def get_rows(filepath: str) -> list:
     with open(filepath, 'r', newline='') as file:
         reader = csv.reader(file)
         next(reader)  # Skip header
-        rows = [tuple(r for r in record) for record in reader]
+        rows = [tuple(record) for record in reader]
     return rows
 
 
