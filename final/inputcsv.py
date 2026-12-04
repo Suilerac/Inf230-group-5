@@ -1,15 +1,26 @@
 import mariadb
 import sys
+import csv
 
 import csv
 
-# Helper function
-def read_csv(path):
-    with open(path, 'r', newline="", encoding="utf8") as f:
-        reader = csv.reader(f, skipinitialspace=True)
-        next(reader)
-        return [tuple(row) for row in reader]
-    
+def get_rows(filepath: str) -> list:
+    """
+    Processes a CSV file and returns a list of strings
+    where the strings are the rows of the CSV file
+    given in a SQL friendly syntax for
+    INSERT INTO *table* VALUES *row*
+
+    :param filepath: String of the relative path of the CSV file
+    """
+    rows = []
+    with open(filepath, 'r', newline='') as file:
+        reader = csv.reader(file)
+        next(reader)  # Skip header
+        for record in reader:
+            rows.append(f'({",".join(record)})')
+    return rows
+
 
 try:
     conn = mariadb.connect(
